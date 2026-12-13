@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { BookPreview } from "@/components/book-preview";
+import { VimeoClips } from "@/components/vimeo-clips";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BOOK_PRICE_CENTS, DEFAULT_PRODUCT_DETAIL, EDITION_SIZE, REASON_TEXT, TEXT_REFUND, type UnavailableReason, TEXT_SHIPPING_DUTIES, TIER_LABEL, type ShipTier } from "@/lib/store/config";
@@ -117,6 +118,8 @@ function BookPage() {
           <p className="text-sm">{TEXT_SHIPPING_DUTIES}</p>
           <p className="text-sm">Ships to the US and Canada (no APO/FPO). UK and EU shipping is not available from our printer yet. <Link to="/terms" className="underline">Terms of Sale</Link></p>
       </div>
+
+      <VimeoClips />
 
       {avail?.unavailableReason === "edition_sold_out" ? (
         <p className="mt-10 rounded-lg bg-surface p-6 text-center text-lg font-semibold text-fg">Sold out.</p>
